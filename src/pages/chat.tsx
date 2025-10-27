@@ -6,12 +6,19 @@ import LoadingDots from '../components/LoadingDots'
 import request from '@/request'
 import { v4 as uuidv4 } from 'uuid'
 
+interface RelatedQuestion {
+  id: string
+  question: string
+  category: string
+}
+
 interface ChatMessage {
   key: string
   role: 'user' | 'assistant' | 'system'
   content: string
   timestamp?: number
   isStreaming?: boolean // 标记是否正在流式输出
+  relatedQuestions?: RelatedQuestion[] // 相关问题
 }
 
 const Chat: React.FC = () => {
@@ -146,6 +153,21 @@ const Chat: React.FC = () => {
 
                 try {
                   const data = JSON.parse(dataStr)
+                  
+                  // 处理相关问题数据
+                  if (data.relatedQuestions && Array.isArray(data.relatedQuestions)) {
+                    setChatMessages(prevMessages => {
+                      const newMessages = [...prevMessages]
+                      const lastMessage = newMessages[newMessages.length - 1]
+                      if (lastMessage && lastMessage.role === 'assistant') {
+                        lastMessage.relatedQuestions = data.relatedQuestions
+                        lastMessage.isStreaming = false
+                      }
+                      return newMessages
+                    })
+                  }
+                  
+                  // 处理流式内容
                   if (data.content) {
                     fullContent += data.content
 
@@ -185,6 +207,14 @@ const Chat: React.FC = () => {
     }
   }
 
+  // 处理相关问题点击
+  const handleRelatedQuestionClick = (question: string) => {
+    if (inputRef.current) {
+      inputRef.current.value = question
+      handleStreamSend()
+    }
+  }
+
   return (
     <div className="w-full h-full flex flex-col">
       <div className="flex-1">
@@ -217,6 +247,25 @@ const Chat: React.FC = () => {
                       <LoadingDots className="ml-2" />
                     )}
                   </div>
+                  
+                  {/* 渲染相关问题 */}
+                  {!isUser && msg.relatedQuestions && msg.relatedQuestions.length > 0 && (
+                    <div className="mt-3 w-full">
+                      <div className="text-xs text-gray-600 mb-2 font-medium">相关问题：</div>
+                      <div className="flex flex-col gap-2">
+                        {msg.relatedQuestions.map((question, qIdx) => (
+                          <button
+                            key={question.id || qIdx}
+                            onClick={() => handleRelatedQuestionClick(question.question)}
+                            className="text-left text-sm bg-white border border-gray-300 rounded-lg px-3 py-2 hover:bg-gray-50 hover:border-blue-300 transition-colors duration-200 text-gray-700 hover:text-blue-600"
+                          >
+                            <span className="inline-block w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
+                            {question.question}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )

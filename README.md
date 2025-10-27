@@ -14,6 +14,7 @@
 - **TypeScript** - 类型安全
 - **Tailwind CSS** - 样式框架
 - **Vite** - 构建工具
+- **Express** - 后端服务框架
 - **DOUBAO** - LLM Model
 
 ## 开发

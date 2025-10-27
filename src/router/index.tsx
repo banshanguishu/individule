@@ -26,6 +26,11 @@ export const routeConfig = [
         label: 'CHAT', // 添加菜单显示名称
         element: React.createElement(React.lazy(() => import('../pages/chat'))),
       },
+      {
+        path: 'test',
+        label: 'TEST', // 添加菜单显示名称
+        element: React.createElement(React.lazy(() => import('../pages/test'))),
+      },
     ],
   },
   {

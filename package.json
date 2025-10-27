@@ -59,7 +59,7 @@
   "bugs": {
     "url": "https://github.com/banshanguishu/individule/issues"
   },
-  "homepage": "https://github.com/banshanguishu/individule#readme",
+  "homepage": "https://github.com/banshanguishu/individule",
   "dependencies": {
     "@ant-design/icons": "5.x",
     "@ant-design/v5-patch-for-react-19": "^1.0.3",
