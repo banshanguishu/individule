@@ -4,12 +4,9 @@
 
 ## 功能特性
 
-- 📏 
-- 🎯 
-- 📐 
-- 🎨 
-- 📦 
-- 🚀 
+- 📏 Chat with AI
+- 🎯 Welcome page
+- 📐 To be updated...
 
 ## 技术栈
 
@@ -17,6 +14,7 @@
 - **TypeScript** - 类型安全
 - **Tailwind CSS** - 样式框架
 - **Vite** - 构建工具
+- **DOUBAO** - LLM Model
 
 ## 开发
 
