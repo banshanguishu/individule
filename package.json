@@ -1,0 +1,77 @@
+{
+  "name": "individule",
+  "version": "1.0.0",
+  "description": "A React-based individule project",
+  "type": "module",
+  "main": "dist/individule.umd.js",
+  "module": "dist/individule.es.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "client:dev": "vite --host",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint src --ext ts,tsx --fix",
+    "format": "prettier --write src/**/*.{ts,tsx,css,json} --write server/**/*.{ts,json}",
+    "format:check": "prettier --check src/**/*.{ts,tsx,css,json} --check server/**/*.{ts,json}",
+    "check": "tsc --noEmit",
+    "server:dev": "nodemon",
+    "dev": "concurrently \"npm run client:dev\" \"npm run server:dev\""
+  },
+  "keywords": [
+    "vite",
+    "antd",
+    "react",
+    "tailwindcss",
+    "chat",
+    "LLM",
+    "stream"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@types/cors": "2.8.19",
+    "@types/express": "4.17.21",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@types/react-router-dom": "^5.3.3",
+    "@vitejs/plugin-react": "^4.6.0",
+    "concurrently": "9.2.0",
+    "nodemon": "3.1.10",
+    "prettier": "^3.6.0",
+    "tailwindcss": "^4.1.8",
+    "tsx": "4.20.3",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=19.1.0",
+    "react-dom": ">=19.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/banshanguishu/individule.git"
+  },
+  "bugs": {
+    "url": "https://github.com/banshanguishu/individule/issues"
+  },
+  "homepage": "https://github.com/banshanguishu/individule#readme",
+  "dependencies": {
+    "@ant-design/icons": "5.x",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "@reduxjs/toolkit": "^2.9.2",
+    "antd": "^5.27.6",
+    "clsx": "^2.1.1",
+    "cors": "2.8.5",
+    "dayjs": "^1.11.18",
+    "dotenv": "17.2.1",
+    "express": "4.21.2",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.9.4",
+    "uuid": "^13.0.0"
+  }
+}

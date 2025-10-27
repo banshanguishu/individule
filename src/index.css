@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+:host {
+  font-family: 'Nunito Sans', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --tw-border-style: solid;
+  --tw-leading: initial;
+  --tw-font-weight: initial;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-color: initial;
+  --tw-shadow-alpha: 100%;
+  --tw-inset-shadow: 0 0 #0000;
+  --tw-inset-shadow-color: initial;
+  --tw-inset-shadow-alpha: 100%;
+  --tw-ring-color: initial;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-inset-ring-color: initial;
+  --tw-inset-ring-shadow: 0 0 #0000;
+  --tw-ring-inset: initial;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-duration: initial;
+}
+
+@font-face {
+  font-family: 'ZCOOL KuaiLe';
+  src: url('./assets/fonts/ZCOOLKuaiLe-Regular.ttf') format('truetype');
+}
+
+body {
+  font-family: 'ZCOOL KuaiLe', sans-serif;
+  /* 可选：如果有元素默认字体被覆盖，可强制继承（极少情况需要） */
+  /* font-family: inherit !important; */
+}
+
+/* 常见标签的继承父元素默认字体，直到body父元素 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+button,
+div {
+  font-family: 'ZCOOL KuaiLe', sans-serif; /* 强制继承 body 的字体 */
+}
